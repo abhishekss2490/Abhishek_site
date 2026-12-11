@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abhishek S</title>
+<title>Abhishek Seetharamu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
@@ -57,8 +57,8 @@
   .news b{ color:var(--ink); font-weight:600; }
   .now{ margin-top:1.7rem; font-family:'IBM Plex Mono',monospace; font-size:.78rem; color:var(--soft); max-width:52ch; line-height:1.75; }
   .now .k{ color:var(--saffron-deep); text-transform:uppercase; letter-spacing:.16em; font-size:.64rem; margin-right:.45rem; }
-  .role a{ color:var(--saffron-deep); border-bottom:1px solid var(--saffron); }
-  .role a:hover{ color:var(--ink); border-color:var(--ink); }
+  .role a, .idbio a{ color:var(--saffron-deep); border-bottom:1px solid var(--saffron); }
+  .role a:hover, .idbio a:hover{ color:var(--ink); border-color:var(--ink); }
   .st{ opacity:0; }
   .in .st{ animation:settle .6s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i,0)*40ms); }
   @keyframes settle{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
@@ -75,9 +75,9 @@
   .idphoto img{ width:100%; height:100%; object-fit:cover; object-position:50% 12%; display:block; }
   .idphoto svg{ width:74%; opacity:.45; }
   .eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.24em; text-transform:uppercase; color:var(--saffron-deep); margin-bottom:.55rem; }
-  #home h1{ font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:clamp(2rem,3.6vw,3rem); font-weight:600; letter-spacing:-.02em; line-height:1; }
+  #home h1{ font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:clamp(1.75rem,2.7vw,2.35rem); font-weight:600; letter-spacing:-.02em; line-height:1.12; }
   .tagline{ margin-top:.9rem; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:1.04rem; font-weight:500; color:var(--ink); line-height:1.5; max-width:34ch; letter-spacing:-.01em; }
-  .role{ font-family:'IBM Plex Mono',monospace; font-size:.8rem; line-height:1.7; color:var(--soft); margin:.7rem 0 1.1rem; }
+  .role{ font-family:'IBM Plex Mono',monospace; font-size:.8rem; line-height:1.7; color:var(--soft); margin:.85rem 0 1.1rem; }
   .idbio{ font-family:'IBM Plex Mono',ui-monospace,monospace; color:var(--soft); font-size:.8rem; line-height:1.75; letter-spacing:-.01em; max-width:52ch; }
   .idbio b{ color:var(--ink); font-weight:600; }
   .obj{ margin-top:1.1rem; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.78rem; letter-spacing:-.01em; color:var(--ink); }
@@ -160,6 +160,10 @@
   .exp-desc{ color:var(--soft); font-size:.9rem; max-width:82ch; margin-top:.5rem; }
   .exp-desc a{ color:var(--saffron-deep); border-bottom:1px solid var(--saffron); }
   .exp-media{ display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; margin-top:1.2rem; max-width:840px; }
+  .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; max-width:1040px; }
+  .gallery .clip-frame{ background:#F3EEE3; }
+  .gallery .clip-frame img{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; display:block; transition:transform .35s ease; }
+  .gallery a:hover .clip-frame img{ transform:scale(1.025); }
   .clip{ margin:0; }
   .clip-frame{ border:1.4px solid var(--ink); border-radius:6px; overflow:hidden; box-shadow:0 8px 20px rgba(38,34,27,.13); background:#000; aspect-ratio:16/10; }
   .clip-frame video{ width:100%; height:100%; object-fit:contain; display:block; background:#000; }
@@ -170,6 +174,7 @@
   .edu{ max-width:900px; padding:1rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
   .edu-course{ color:var(--soft); font-size:.86rem; margin-top:.8rem; max-width:74ch; }
   .edu-course b{ color:var(--saffron-deep); font-weight:600; }
+  @media(max-width:760px){ .gallery{ grid-template-columns:1fr; } }
   @media(max-width:640px){ .exp-media{ grid-template-columns:1fr; } }
 
   /* ---------- SKILLS ---------- */
@@ -216,6 +221,7 @@
       <a data-go="publications">Publications</a>
       <a data-go="experience">Experience</a>
       <a data-go="projects">Projects</a>
+      <a data-go="moments">RSS 2026</a>
       <a data-go="education">Education</a>
       <a class="cv" href="assets/Abhishek_S_CV.pdf" target="_blank">CV ↗</a>
     </div>
@@ -232,14 +238,13 @@
           </svg>
         </div>
       </div>
-      <div class="eyebrow">Robotics · Reinforcement Learning</div>
-      <h1>Abhishek S</h1>
-      <p class="tagline">The hard part of robot learning is not the learning. It is the data.</p>
-      <div class="role">Research Intern, Indian Institute of Science<br>with <a href="https://pavan-tallapragada.github.io/" target="_blank" rel="noopener">Prof. Pavankumar Tallapragada</a></div>
-      <p class="idbio">I spend most of my time on robots: <b>mapping them, coordinating them, benchmarking them</b>, and lately collecting the data they will learn from. Five first-authored workshop papers at ICRA and RSS 2026 and a startup came out of that.</p>
-      <p class="obj"><span class="d">◆</span> Applying for <b>MS / PhD, Fall 2027</b></p>
+      <div class="eyebrow">Learning-Based Control · Robot Learning</div>
+      <h1>Abhishek Seetharamu</h1>
+      <div class="role">Project Associate, Indian Institute of Science (IISc)<br>with Prof. Jishnu Keshavan</div>
+      <p class="idbio">I spend most of my time getting robots to work outside tidy assumptions — from multi-robot coordination on real hardware to decentralized adaptive motor control for heterogeneous quadrotor teams at IISc. Previously at <b>RBC-CPS, IISc</b> with <a href="https://pavan-tallapragada.github.io/" target="_blank" rel="noopener">Dr. Pavankumar Tallapragada</a>, and co-author of five workshop papers at <b>ICRA 2026</b> and <b>RSS 2026</b> with <a href="https://buildmachineslab.com" target="_blank" rel="noopener">BuildMachinesLab</a>.</p>
+      <p class="obj"><span class="d">◆</span> Applying for <b>MS / PhD in Robotics, Fall 2027</b></p>
       <div class="idlinks">
-        <a href="mailto:abhishekss6363@gmail.com">Email</a><a href="https://github.com/abhishekss2490" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=4DxQJjsAAAAJ" target="_blank" rel="noopener">Scholar</a><a href="https://www.linkedin.com/in/abhishek---s/" target="_blank" rel="noopener">LinkedIn</a><a href="assets/Abhishek_S_CV.pdf" target="_blank">CV</a>
+        <a href="mailto:abhishekss6363@gmail.com">Email</a><a href="https://github.com/abhishekss2490" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=4DxQJjsAAAAJ" target="_blank" rel="noopener">Scholar</a><a href="https://www.linkedin.com/in/abhishek---s/" target="_blank" rel="noopener">LinkedIn</a><a href="https://buildmachineslab.com" target="_blank" rel="noopener">BuildMachinesLab</a><a href="assets/Abhishek_S_CV.pdf" target="_blank">CV</a>
       </div>
     </div>
     <div class="sphere-cell">
@@ -252,12 +257,12 @@
     <div class="inner">
       <div class="label"><span class="ln">01</span>News</div>
       <ul class="news">
-        <li><span class="nd">Jul 2026</span><span><b>EA-LNS</b> ("Beyond Sum-of-Costs") accepted as an <b>oral</b> at the SBO Workshop, RSS 2026. Fifth first-authored workshop paper of the cycle.</span></li>
-        <li><span class="nd">Jun 2026</span><span><b>Subterra</b> accepted at the WPCIS Workshop, RSS 2026. Fourth first-authored workshop paper of the cycle.</span></li>
-        <li><span class="nd">Jun 2026</span><span>Preprints of <b>SENTINEL</b>, <b>CADENCE</b>, and <b>MineXplore</b> posted to arXiv.</span></li>
-        <li><span class="nd">May 2026</span><span><b>SENTINEL</b>, <b>CADENCE</b>, and <b>MineXplore</b> accepted at ICRA 2026 workshops (UOWR, MARS-EAI, and Xplore).</span></li>
-        <li><span class="nd">Jan 2026</span><span>Founded a robotics startup, building in stealth: curated real-world robotics data for foundation-model post-training.</span></li>
-        <li><span class="nd">Aug 2025</span><span>Joined <b>Prof. Pavankumar Tallapragada's</b> group at IISc, working on real-time multi-robot coordination.</span></li>
+        <li><span class="nd">Sep 2026</span><span>Joined <b>Prof. Jishnu Keshavan's</b> group at IISc as a Project Associate, working on decentralized adaptive MARL for cooperative quadrotor payload transport.</span></li>
+        <li><span class="nd">Jul 2026</span><span>Graduated with a B.Tech in CSE from <b>PES University</b> and completed my research internship at <b>RBC-CPS, IISc</b> with <b>Dr. Pavankumar Tallapragada</b>.</span></li>
+        <li><span class="nd">Jul 2026</span><span><b>Beyond Sum-of-Costs (EA-LNS)</b> accepted for an <b>oral</b> presentation at the SBO Workshop, RSS 2026.</span></li>
+        <li><span class="nd">Jun 2026</span><span><b>Subterra</b> accepted at the WPCIS Workshop, RSS 2026.</span></li>
+        <li><span class="nd">May 2026</span><span><b>CADENCE</b>, <b>MineXplore</b>, and <b>SENTINEL</b> accepted at ICRA 2026 workshops (MARS, Xplore, and UOWR).</span></li>
+        <li><span class="nd">Aug 2025</span><span>Joined <b>Dr. Pavankumar Tallapragada's</b> group at <b>RBC-CPS, IISc</b> as a Control &amp; Optimization Intern.</span></li>
       </ul>
     </div>
   </section>
@@ -269,46 +274,46 @@
       <p class="mono" style="font-size:.78rem; color:var(--soft); margin-top:-.85rem; margin-bottom:1.3rem;">Five <b style="color:var(--ink)">first-authored</b> workshop papers across ICRA 2026 &amp; RSS 2026.</p>
 
       <div class="pub">
-        <span class="badge">ICRA 2026</span>
-        <div><div class="t">SENTINEL: Teaching Robots to Say &ldquo;I Don't Know&rdquo; — Uncertainty-Aware SLAM</div>
-          <div class="au"><span class="me">Abhishek S</span>, Badrikanath Praharaj, Sreeram MV</div>
-          <div class="where">Uncertainty in Open-World Robotics (UOWR) Workshop, ICRA 2026 · Accepted</div></div>
-        <div class="btns"><a class="btn" href="https://arxiv.org/abs/2606.04853">arXiv</a></div>
+        <span class="badge">RSS 2026 · Oral</span>
+        <div><div class="t">Beyond Sum-of-Costs: Plan-Space Sampling for Execution-Time Optimization in MAPF</div>
+          <div class="au"><span class="me">Abhishek Seetharamu</span>, Badrikanath Praharaj, Lakshmi Prasad Seetharamu, Sreeram M. V.</div>
+          <div class="where">Sampling-Based Optimization (SBO) Workshop, RSS 2026 · Accepted (Oral)</div></div>
+        <div class="btns"><a class="btn" href="https://arxiv.org/abs/2611.38760" target="_blank" rel="noopener">arXiv</a><a class="btn" href="https://github.com/Buildmachineslab/EA-LNS" target="_blank" rel="noopener">Code</a></div>
+      </div>
+
+      <div class="pub">
+        <span class="badge">RSS 2026</span>
+        <div><div class="t">Subterra: An Open-Source Validated Benchmark for GNSS-Denied Tunnel Navigation</div>
+          <div class="au"><span class="me">Abhishek Seetharamu</span>, Badrikanath Praharaj, Sreeram M. V.</div>
+          <div class="where">WPCIS Workshop, RSS 2026 · Accepted</div></div>
+        <div class="btns"><a class="btn" href="https://arxiv.org/abs/2611.38817" target="_blank" rel="noopener">arXiv</a><a class="btn" href="https://github.com/Buildmachineslab/Subterra" target="_blank" rel="noopener">Code</a></div>
       </div>
 
       <div class="pub">
         <span class="badge">ICRA 2026</span>
         <div><div class="t">CADENCE: Predicting Realized MAPF Execution Time Beyond Sum of Costs</div>
-          <div class="au"><span class="me">Abhishek S</span>, Badrikanath Praharaj, Sreeram MV</div>
-          <div class="where">Multi-Agent Robotic Systems: Real-World Collaboration &amp; Interaction (MARS-EAI) Workshop, ICRA 2026 · Accepted</div></div>
-        <div class="btns"><a class="btn" href="https://arxiv.org/abs/2606.04746">arXiv</a></div>
+          <div class="au"><span class="me">Abhishek Seetharamu</span>, Badrikanath Praharaj, Sreeram M. V., Mohan Prakash Reddy Vakati</div>
+          <div class="where">Multi-Agent Robotic Systems (MARS) Workshop, ICRA 2026 · Accepted</div></div>
+        <div class="btns"><a class="btn" href="https://arxiv.org/abs/2606.04746" target="_blank" rel="noopener">arXiv</a><a class="btn" href="https://github.com/Buildmachineslab/CADENCE" target="_blank" rel="noopener">Code</a></div>
       </div>
 
       <div class="pub">
         <span class="badge">ICRA 2026</span>
-        <div><div class="t">MineXplore: An Open-Source RL Exploration Benchmark for GNSS-Denied Underground Environments</div>
-          <div class="au"><span class="me">Abhishek S</span>, Badrikanath Praharaj, Sreeram MV</div>
+        <div><div class="t">MineXplore: An Open-Source Reinforcement Learning Exploration Benchmark for GNSS-Denied Underground Environment</div>
+          <div class="au"><span class="me">Abhishek Seetharamu</span>, Badrikanath Praharaj, Sreeram M. V.</div>
           <div class="where">Xplore Workshop (Exploration in Robotics, RL &amp; Search), ICRA 2026 · Accepted</div></div>
-        <div class="btns"><a class="btn" href="https://arxiv.org/abs/2606.04569">arXiv</a></div>
+        <div class="btns"><a class="btn" href="https://arxiv.org/abs/2606.04569" target="_blank" rel="noopener">arXiv</a><a class="btn" href="https://github.com/Buildmachineslab/MineXplore" target="_blank" rel="noopener">Code</a></div>
       </div>
 
       <div class="pub">
-        <span class="badge">RSS 2026</span>
-        <div><div class="t">Subterra: A Validated Benchmark for GNSS-Denied Tunnel Navigation</div>
-          <div class="au"><span class="me">Abhishek S</span>, Badrikanath Praharaj, Sreeram MV</div>
-          <div class="where">WPCIS Workshop, RSS 2026 · Accepted</div></div>
-        <div class="btns"><span class="btn" style="cursor:default; color:var(--dim);">arXiv soon</span></div>
+        <span class="badge">ICRA 2026</span>
+        <div><div class="t">Teaching Robots to Say &ldquo;I Don't Know&rdquo;: SENTINEL for Uncertainty-Aware SLAM</div>
+          <div class="au"><span class="me">Abhishek Seetharamu</span>, Badrikanath Praharaj, Sreeram M. V.</div>
+          <div class="where">Uncertainty in Open-World Robotics (UOWR) Workshop, ICRA 2026 · Accepted</div></div>
+        <div class="btns"><a class="btn" href="https://arxiv.org/abs/2606.04853" target="_blank" rel="noopener">arXiv</a><a class="btn" href="https://github.com/Buildmachineslab/SENTINEL" target="_blank" rel="noopener">Code</a></div>
       </div>
 
-      <div class="pub">
-        <span class="badge">RSS 2026</span>
-        <div><div class="t">Beyond Sum-of-Costs: Plan-Space Sampling for Execution-Time Optimization in MAPF</div>
-          <div class="au"><span class="me">Abhishek S</span>, Badrikanath Praharaj, Lakshmi Prasad Seetharamu, Sreeram MV</div>
-          <div class="where">Sampling-Based Optimization (SBO) Workshop, RSS 2026 · Accepted (Oral)</div></div>
-        <div class="btns"><span class="btn" style="cursor:default; color:var(--dim);">arXiv soon</span></div>
-      </div>
-
-      <p class="pub-note"><span class="k">Where this is going →</span> full versions of <b>MineXplore</b> and <b>Subterra</b> are being extended toward <span class="v">ICRA 2027</span>; <b>CADENCE</b> toward <span class="v">IEEE RA-L</span>; and <b>SENTINEL</b> toward <span class="v">IEEE T-RO</span>.</p>
+      <p class="pub-note"><span class="k">Open-source →</span> code, benchmarks, and datasets for all five papers are hosted under <a href="https://github.com/orgs/Buildmachineslab/repositories" target="_blank" rel="noopener" style="color:var(--saffron-deep); border-bottom:1px solid var(--saffron);">BuildMachinesLab on GitHub</a>.</p>
     </div>
   </section>
 
@@ -319,10 +324,15 @@
       <div class="label"><span class="ln">03</span>Experience</div>
 
       <div class="exp">
-        <div class="exp-head"><span class="exp-org">Indian Institute of Science (IISc)</span><span class="exp-date">Aug 2025 – Present</span></div>
+        <div class="exp-head"><span class="exp-org">Indian Institute of Science (IISc)</span><span class="exp-date">Sep 2026 – Present</span></div>
+        <div class="exp-sub"><span class="exp-role">Project Associate</span><span class="exp-loc">Bengaluru, India</span></div>
+        <p class="exp-desc">Working with Prof. Jishnu Keshavan on learning-based control for cooperative aerial transport with heterogeneous quadrotor teams. Building decentralized multi-agent RL policies that adapt online to varying quadrotor dynamics from local state-action histories, generalizing zero-shot across unseen team sizes in MuJoCo with sim-to-real transfer underway.</p>
+      </div>
+
+      <div class="exp">
+        <div class="exp-head"><span class="exp-org">RBC-CPS, Indian Institute of Science (IISc)</span><span class="exp-date">Aug 2025 – Jul 2026</span></div>
         <div class="exp-sub"><span class="exp-role">Control &amp; Optimization Intern</span><span class="exp-loc">Bengaluru, India</span></div>
-        <p class="exp-desc">Designed a real-time multi-robot controller and coordinator on a custom quadrant-token abstraction that partitions shared grid cells into sub-cell waypoints, robust to spatio-temporal conflicts and collision-free under quadrant mutual exclusion. Validated across 100+ live OptiTrack experiments (4 robots, scalable to 10), cutting average inter-robot wait to ~0.1 s. Advised by <a href="https://pavan-tallapragada.github.io/" target="_blank" rel="noopener">Prof. Pavankumar Tallapragada</a>.</p>
-        <div class="exp-links"><a class="exp-code" href="https://github.com/abhishekss2490/MAPS" target="_blank" rel="noopener">Code ↗</a></div>
+        <p class="exp-desc">Worked with <a href="https://pavan-tallapragada.github.io/" target="_blank" rel="noopener">Dr. Pavankumar Tallapragada</a> on bridging discrete-time MARL plans and continuous robot motion on physical hardware. Built a closed-loop path-tracking and time-synchronization controller for differential-drive robots and validated both offline and online execution across 100+ OptiTrack runs.</p>
         <div class="exp-media">
           <figure class="clip">
             <div class="clip-frame"><video src="assets/experience/iisc-4robots.mp4" controls muted playsinline preload="metadata"></video></div>
@@ -334,12 +344,6 @@
           </figure>
         </div>
       </div>
-
-      <div class="exp">
-        <div class="exp-head"><span class="exp-org">Stealth Robotics Startup</span><span class="exp-date">Jan 2026 – Present</span></div>
-        <div class="exp-sub"><span class="exp-role">Founder</span><span class="exp-loc">Bangalore, India</span></div>
-        <p class="exp-desc">Building in stealth: an early-stage robotics-research venture tackling the scarcity of real-world robotics data for foundation-model post-training, through curated datasets for niche, hard-to-source domains that established pipelines underserve. More soon.</p>
-      </div>
     </div>
   </section>
 
@@ -349,31 +353,31 @@
       <div class="proj-list">
         <div class="label"><span class="ln">04</span>Projects</div>
 
-        <div class="prow active" data-title="EdgeLIO" data-type="img" data-src="assets/projects/edgelio.jpg">
+        <div class="prow active" data-title="ETC-RL" data-type="img" data-src="assets/projects/etc-rl.jpg">
           <span class="pnum">01</span>
           <div class="pinfo">
-            <div class="prow-head"><span class="pn">EdgeLIO</span><span class="ploc">PES University, Bangalore</span></div>
-            <div class="prow-sub"><span class="pmeta">SLAM / Perception</span></div>
-            <span class="pd">Onboard LiDAR–inertial odometry and mapping (FAST-LIO2, Livox MID360, source-built ROS 2 Humble) running entirely on a Jetson Xavier NX — no offboard compute. Real-time state estimation and 3D reconstruction: 10 Hz mapping sustained over a 15-min indoor run at ~22% CPU, 15 ms/scan latency, and 0.13 m ATE RMSE.</span>
-            <div class="plinks"><a href="https://github.com/abhishekss2490/Jetson-xavier-nx-lidar-slam" target="_blank" rel="noopener">GitHub</a></div>
+            <div class="prow-head"><span class="pn">ETC-RL: Lyapunov-Safe Event-Triggering Policies</span><span class="ploc">RBC-CPS, IISc</span></div>
+            <div class="prow-sub"><span class="pmeta">Research Project · Safe RL / Control</span></div>
+            <span class="pd">Implemented an MDP formulation of linear event-triggered control and trained tabular and deep RL (Q-learning, SAC) state-dependent triggering policies to maximize discounted inter-event time under Lyapunov-derived bounds that preserve closed-loop stability. Advised by <a href="https://pavan-tallapragada.github.io/" target="_blank" rel="noopener">Dr. Pavankumar Tallapragada</a>.</span>
           </div>
         </div>
 
-        <div class="prow" data-title="Event-Triggered Lyapunov-Safe Reinforcement Learning" data-type="img" data-src="assets/projects/etc-rl.jpg">
+        <div class="prow" data-title="EdgeLIO" data-type="img" data-src="assets/projects/edgelio.jpg">
           <span class="pnum">02</span>
           <div class="pinfo">
-            <div class="prow-head"><span class="pn">Event-Triggered Lyapunov-Safe Reinforcement Learning</span><span class="ploc">IISc, Bangalore</span></div>
-            <div class="prow-sub"><span class="pmeta">Research Project · Safe RL / Control</span></div>
-            <span class="pd">Cast event-triggered control of a linear system as an MDP; learned safe, state-dependent triggering via Q-learning → DQN → SAC under a Lyapunov certificate with certified-set projection (Zeno-free). Proved the optimal inter-event time has intrinsic jump discontinuities in the trigger parameter β. Advised by <a href="https://pavan-tallapragada.github.io/" target="_blank" rel="noopener">Dr. P. Tallapragada</a>.</span>
+            <div class="prow-head"><span class="pn">EdgeLIO: LiDAR–Inertial Perception Stack for Edge Mobile Robots</span><span class="ploc">MARS Lab, PES University</span></div>
+            <div class="prow-sub"><span class="pmeta">SLAM / Perception</span></div>
+            <span class="pd">Developed an onboard LiDAR–inertial localization and mapping pipeline for a resource-constrained mobile robot, integrating FAST-LIO2 with Livox MID360 sensing and source-built ROS 2 Humble on a Jetson Xavier NX. Evaluated the system in a 15-minute indoor run, reporting 10 Hz mapping, approximately 22% CPU utilization, and 15 ms per scan.</span>
+            <div class="plinks"><a href="https://github.com/abhishekss2490/EdgeLIO" target="_blank" rel="noopener">GitHub</a></div>
           </div>
         </div>
 
         <div class="prow" data-title="SceneForge" data-type="img" data-src="assets/projects/sceneforge.jpg">
           <span class="pnum">03</span>
           <div class="pinfo">
-            <div class="prow-head"><span class="pn">SceneForge</span><span class="ploc">PES University, Bangalore</span></div>
-            <div class="prow-sub"><span class="pmeta">Interactive 3D / Digital-Twin Tooling</span></div>
-            <span class="pd">In-browser 3D transform editor (React Three Fiber, Three.js): draggable numeric inputs for position, rotation, and scale in real-time two-way sync with an in-viewport gizmo, with per-axis increment locking and a movable properties panel.</span>
+            <div class="prow-head"><span class="pn">SceneForge: Interactive 3D Object Manipulation Interface</span><span class="ploc">CAVE Labs, PES University</span></div>
+            <div class="prow-sub"><span class="pmeta">Interactive 3D Tooling</span></div>
+            <span class="pd">Developed a 3D object transform editor using React Three Fiber and Three.js for positioning, rotating, and scaling scene objects. Implemented configurable per-axis snapping in a properties panel bidirectionally synchronized with the 3D viewport gizmo.</span>
             <div class="plinks"><a href="https://github.com/abhishekss2490/PropertiesPanel" target="_blank" rel="noopener">GitHub</a><a href="https://properties-panel.vercel.app" target="_blank" rel="noopener">Live demo</a></div>
           </div>
         </div>
@@ -381,9 +385,9 @@
 
       <div class="proj-preview">
         <div class="pv-frame">
-          <div class="pv-cap"><span id="pvName">EdgeLIO</span><span class="x">◱ hover to preview</span></div>
+          <div class="pv-cap"><span id="pvName">ETC-RL</span><span class="x">◱ hover to preview</span></div>
           <div class="pv-media">
-            <div class="pv-ph"><span class="nm" id="pvPhName">EdgeLIO</span></div>
+            <div class="pv-ph"><span class="nm" id="pvPhName">ETC-RL</span></div>
             <img id="pvImg" alt="">
             <video id="pvVid" muted loop playsinline preload="metadata"></video>
           </div>
@@ -392,20 +396,47 @@
     </div>
   </section>
 
+  <!-- TALKS & MOMENTS -->
+  <section class="sec" id="moments">
+    <div class="inner">
+      <div class="label"><span class="ln">05</span>RSS 2026 · Sydney</div>
+      <div class="gallery">
+        <figure class="clip">
+          <a href="assets/rss2026/rss-2026-sydney.jpg" target="_blank" rel="noopener">
+            <div class="clip-frame"><img src="assets/rss2026/rss-2026-sydney.jpg" alt="Abhishek Seetharamu at RSS 2026 in Sydney, Australia" loading="lazy"></div>
+          </a>
+          <figcaption>RSS 2026 — ICC &amp; UTS, Sydney (Jul 2026)</figcaption>
+        </figure>
+        <figure class="clip">
+          <a href="assets/rss2026/rss-2026-beyond-soc.jpg" target="_blank" rel="noopener">
+            <div class="clip-frame"><img src="assets/rss2026/rss-2026-beyond-soc.jpg" alt="Presenting the Beyond Sum-of-Costs poster at the SBO Workshop, RSS 2026" loading="lazy"></div>
+          </a>
+          <figcaption>Beyond Sum-of-Costs — SBO Workshop (Oral)</figcaption>
+        </figure>
+        <figure class="clip">
+          <a href="assets/rss2026/rss-2026-subterra.jpg" target="_blank" rel="noopener">
+            <div class="clip-frame"><img src="assets/rss2026/rss-2026-subterra.jpg" alt="Presenting the Subterra poster at the WPCIS Workshop, RSS 2026" loading="lazy"></div>
+          </a>
+          <figcaption>Subterra — WPCIS Workshop</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- EDUCATION -->
   <section class="sec" id="education">
     <div class="inner">
-      <div class="label"><span class="ln">05</span>Education</div>
+      <div class="label"><span class="ln">06</span>Education</div>
       <div class="edu">
         <div class="exp-head"><span class="exp-org">PES University</span><span class="exp-date">August 2022 – July 2026</span></div>
-        <div class="exp-sub"><span class="exp-role">Bachelor of Technology, Computer Science and Engineering</span></div>
+        <div class="exp-sub"><span class="exp-role">Bachelor of Technology, Computer Science and Engineering</span><span class="exp-loc">CGPA: 7.7 / 10</span></div>
       </div>
     </div>
   </section>
 
   <div class="foot">
     <span id="stat">Bengaluru, India</span>
-    <span>© 2026 Abhishek S · <a href="mailto:abhishekss6363@gmail.com">abhishekss6363@gmail.com</a></span>
+    <span>© 2026 Abhishek Seetharamu · <a href="mailto:abhishekss6363@gmail.com">abhishekss6363@gmail.com</a></span>
   </div>
 
   <script>
